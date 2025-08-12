@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Unity.Sentis;
+
 using System.Text;
 using Unity.Collections;
 using System.Threading.Tasks;
@@ -12,9 +12,9 @@ using UnityEngine.Rendering;
 /// </summary>
 public class RunWhisperTiny : MonoBehaviour
 {
-    Worker decoder1, decoder2, encoder, spectrogram, argmax;
+    Unity.InferenceEngine.Worker decoder1, decoder2, encoder, spectrogram, argmax;
 
-    [SerializeField] BackendType backendType = BackendType.GPUCompute;
+    [SerializeField] Unity.InferenceEngine.BackendType backendType = Unity.InferenceEngine.BackendType.GPUCompute;
     [SerializeField] TMPro.TMP_InputField outputField;
 
     [SerializeField] TMPro.TMP_Dropdown languageSelector;
@@ -37,19 +37,19 @@ public class RunWhisperTiny : MonoBehaviour
 
     NativeArray<int> outputTokens;
     NativeArray<int> lastToken;
-    Tensor<int> lastTokenTensor;
-    Tensor<int> tokensTensor;
-    Tensor<float> audioInput;
-    Tensor<float> encodedAudio;
+    Unity.InferenceEngine.Tensor<int> lastTokenTensor;
+    Unity.InferenceEngine.Tensor<int> tokensTensor;
+    Unity.InferenceEngine.Tensor<float> audioInput;
+    Unity.InferenceEngine.Tensor<float> encodedAudio;
 
     int[] whiteSpaceCharacters = new int[256];
 
     bool transcribe = false;
     string outputString;
 
-    public ModelAsset audioDecoder1, audioDecoder2;
-    public ModelAsset audioEncoder;
-    public ModelAsset logMelSpectro;
+    public Unity.InferenceEngine.ModelAsset audioDecoder1, audioDecoder2;
+    public Unity.InferenceEngine.ModelAsset audioEncoder;
+    public Unity.InferenceEngine.ModelAsset logMelSpectro;
     public TextAsset jsonFile;
 
     Awaitable m_Awaitable;
@@ -70,18 +70,18 @@ public class RunWhisperTiny : MonoBehaviour
 
         try
         {
-            decoder1 = new Worker(ModelLoader.Load(audioDecoder1), backendType);
-            decoder2 = new Worker(ModelLoader.Load(audioDecoder2), backendType);
+            decoder1 = new Unity.InferenceEngine.Worker(Unity.InferenceEngine.ModelLoader.Load(audioDecoder1), backendType);
+            decoder2 = new Unity.InferenceEngine.Worker(Unity.InferenceEngine.ModelLoader.Load(audioDecoder2), backendType);
 
             // Build argmax model
-            FunctionalGraph graph = new FunctionalGraph();
-            var input = graph.AddInput(DataType.Float, new DynamicTensorShape(1, 1, 51865));
-            var amax = Functional.ArgMax(input, -1, false);
+            Unity.InferenceEngine.FunctionalGraph graph = new Unity.InferenceEngine.FunctionalGraph();
+            var input = graph.AddInput(Unity.InferenceEngine.DataType.Float, new Unity.InferenceEngine.DynamicTensorShape(1, 1, 51865));
+            var amax = Unity.InferenceEngine.Functional.ArgMax(input, -1, false);
             var selectTokenModel = graph.Compile(amax);
-            argmax = new Worker(selectTokenModel, backendType);
+            argmax = new Unity.InferenceEngine.Worker(selectTokenModel, backendType);
 
-            encoder = new Worker(ModelLoader.Load(audioEncoder), backendType);
-            spectrogram = new Worker(ModelLoader.Load(logMelSpectro), backendType);
+            encoder = new Unity.InferenceEngine.Worker(Unity.InferenceEngine.ModelLoader.Load(audioEncoder), backendType);
+            spectrogram = new Unity.InferenceEngine.Worker(Unity.InferenceEngine.ModelLoader.Load(logMelSpectro), backendType);
 
             outputTokens = new NativeArray<int>(maxTokens, Allocator.Persistent);
 
@@ -115,14 +115,14 @@ public class RunWhisperTiny : MonoBehaviour
 
             transcribe = true;
 
-            tokensTensor = new Tensor<int>(new TensorShape(1, maxTokens));
-            ComputeTensorData.Pin(tokensTensor);
-            tokensTensor.Reshape(new TensorShape(1, tokenCount));
+            tokensTensor = new Unity.InferenceEngine.Tensor<int>(new Unity.InferenceEngine.TensorShape(1, maxTokens));
+            Unity.InferenceEngine.ComputeTensorData.Pin(tokensTensor);
+            tokensTensor.Reshape(new Unity.InferenceEngine.TensorShape(1, tokenCount));
             tokensTensor.dataOnBackend.Upload(outputTokens, tokenCount);
 
             lastToken = new NativeArray<int>(1, Allocator.Persistent);
             lastToken[0] = NO_TIME_STAMPS;
-            lastTokenTensor = new Tensor<int>(new TensorShape(1, 1), new[] { NO_TIME_STAMPS });
+            lastTokenTensor = new Unity.InferenceEngine.Tensor<int>(new Unity.InferenceEngine.TensorShape(1, 1), new[] { NO_TIME_STAMPS });
 
             // Async inference loop
             while (transcribe && tokenCount < (outputTokens.Length - 1))
@@ -154,16 +154,16 @@ public class RunWhisperTiny : MonoBehaviour
             data[i] = 0f;
 
         audioInput?.Dispose();
-        audioInput = new Tensor<float>(new TensorShape(1, maxSamples), data);
+        audioInput = new Unity.InferenceEngine.Tensor<float>(new Unity.InferenceEngine.TensorShape(1, maxSamples), data);
     }
 
     void EncodeAudio()
     {
         spectrogram.Schedule(audioInput);
-        using var logmel = spectrogram.PeekOutput() as Tensor<float>;
+        using var logmel = spectrogram.PeekOutput() as Unity.InferenceEngine.Tensor<float>;
         encoder.Schedule(logmel);
         encodedAudio?.Dispose();
-        encodedAudio = encoder.PeekOutput() as Tensor<float>;
+        encodedAudio = encoder.PeekOutput() as Unity.InferenceEngine.Tensor<float>;
     }
 
     async Awaitable InferenceStep()
@@ -175,16 +175,16 @@ public class RunWhisperTiny : MonoBehaviour
             decoder1.Schedule();
 
             // Fetch past_key_values
-            var pastDecoderKeys = new Tensor<float>[4];
-            var pastDecoderValues = new Tensor<float>[4];
-            var pastEncoderKeys = new Tensor<float>[4];
-            var pastEncoderValues = new Tensor<float>[4];
+            var pastDecoderKeys = new Unity.InferenceEngine.Tensor<float>[4];
+            var pastDecoderValues = new Unity.InferenceEngine.Tensor<float>[4];
+            var pastEncoderKeys = new Unity.InferenceEngine.Tensor<float>[4];
+            var pastEncoderValues = new Unity.InferenceEngine.Tensor<float>[4];
             for (int i = 0; i < 4; i++)
             {
-                pastDecoderKeys[i] = decoder1.PeekOutput($"present.{i}.decoder.key") as Tensor<float>;
-                pastDecoderValues[i] = decoder1.PeekOutput($"present.{i}.decoder.value") as Tensor<float>;
-                pastEncoderKeys[i] = decoder1.PeekOutput($"present.{i}.encoder.key") as Tensor<float>;
-                pastEncoderValues[i] = decoder1.PeekOutput($"present.{i}.encoder.value") as Tensor<float>;
+                pastDecoderKeys[i] = decoder1.PeekOutput($"present.{i}.decoder.key") as Unity.InferenceEngine.Tensor<float>;
+                pastDecoderValues[i] = decoder1.PeekOutput($"present.{i}.decoder.value") as Unity.InferenceEngine.Tensor<float>;
+                pastEncoderKeys[i] = decoder1.PeekOutput($"present.{i}.encoder.key") as Unity.InferenceEngine.Tensor<float>;
+                pastEncoderValues[i] = decoder1.PeekOutput($"present.{i}.encoder.value") as Unity.InferenceEngine.Tensor<float>;
             }
 
             decoder2.SetInput("input_ids", lastTokenTensor);
@@ -198,15 +198,15 @@ public class RunWhisperTiny : MonoBehaviour
 
             decoder2.Schedule();
 
-            var logits = decoder2.PeekOutput("logits") as Tensor<float>;
+            var logits = decoder2.PeekOutput("logits") as Unity.InferenceEngine.Tensor<float>;
             argmax.Schedule(logits);
-            using var t_Token = await argmax.PeekOutput().ReadbackAndCloneAsync() as Tensor<int>;
+            using var t_Token = await argmax.PeekOutput().ReadbackAndCloneAsync() as Unity.InferenceEngine.Tensor<int>;
             int index = t_Token[0];
 
             outputTokens[tokenCount] = lastToken[0];
             lastToken[0] = index;
             tokenCount++;
-            tokensTensor.Reshape(new TensorShape(1, tokenCount));
+            tokensTensor.Reshape(new Unity.InferenceEngine.TensorShape(1, tokenCount));
             tokensTensor.dataOnBackend.Upload(outputTokens, tokenCount);
             lastTokenTensor.dataOnBackend.Upload(lastToken, 1);
 

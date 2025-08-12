@@ -11,22 +11,22 @@ public class UIHandler : MonoBehaviour
     private GameObject voiceInputButton;
 
     [SerializeField]
-    private VoiceInputHandler voiceInputHandler;
+    private MicrophoneManager microphoneManager;
 
     /// <summary>
     /// Starts the mic and saves audio input into audio clip on stop
     /// </summary>
     public void StartOrStopRecording()
     {
-        if (!voiceInputHandler.IsRecording)
+        if (!microphoneManager.IsRecording)
         {
-            voiceInputHandler.StartRecording();
+            microphoneManager.StartRecording();
             voiceInputButton.GetComponent<Image>().enabled = true;
         }
         else
         {
             voiceInputButton.GetComponent<Image>().enabled = false;
-            voiceInputHandler.StopRecording();
+            microphoneManager.StopRecording();
         }
 
     }

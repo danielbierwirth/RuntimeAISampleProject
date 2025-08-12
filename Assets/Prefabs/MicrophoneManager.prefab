@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2114441749001659063
+--- !u!1 &2525789820013281896
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,26 +8,26 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 728044110908111670}
-  - component: {fileID: 3348417806877187426}
-  - component: {fileID: 7820249963046255301}
-  - component: {fileID: 9189158191073647343}
-  - component: {fileID: 1719479120638194954}
-  - component: {fileID: 2596564066458302606}
+  - component: {fileID: 8220509257563701580}
+  - component: {fileID: 5900732310243993427}
+  - component: {fileID: 639635820218613330}
+  - component: {fileID: 8391991801749590070}
+  - component: {fileID: 3901882633283727724}
+  - component: {fileID: 4491250482674401432}
   m_Layer: 0
-  m_Name: VoiceInputHandler
+  m_Name: MicrophoneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &728044110908111670
+--- !u!4 &8220509257563701580
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -36,21 +36,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &3348417806877187426
+--- !u!81 &5900732310243993427
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   m_Enabled: 1
---- !u!82 &7820249963046255301
+--- !u!82 &639635820218613330
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: dce83b52d9a2c4349a32e87f3b6c88d9, type: 2}
@@ -141,13 +141,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &9189158191073647343
+--- !u!114 &8391991801749590070
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c095977bfbc53484486567d50ee3478c, type: 3}
@@ -161,24 +161,24 @@ MonoBehaviour:
   audioEncoder: {fileID: 5022602860645237092, guid: b2ed8d2619c764f4eaca0445f2bc65ba, type: 3}
   logMelSpectro: {fileID: 5022602860645237092, guid: 769b1b8654d114e4b9fadbeb8a2b75e6, type: 3}
   jsonFile: {fileID: 4900000, guid: e2532ad59a8c658449d47d3b2a356b3d, type: 3}
---- !u!114 &1719479120638194954
+--- !u!114 &3901882633283727724
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fb4cb23734584d82b661efea2cade46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runWhisper: {fileID: 9189158191073647343}
+  runWhisper: {fileID: 8391991801749590070}
   microphoneId: 0
   recordingDuration: 10
   sampleRate: 16000
-  audioSource: {fileID: 7820249963046255301}
-  lineRenderer: {fileID: 2596564066458302606}
+  audioSource: {fileID: 639635820218613330}
+  lineRenderer: {fileID: 4491250482674401432}
   frequencyBins: 512
   enableVisualization: 1
   bandsToVisualize: 64
@@ -188,14 +188,14 @@ MonoBehaviour:
   lineColor: {r: 1, g: 1, b: 1, a: 1}
   lineWidth: 0.05
   smoothDownRate: 10
---- !u!120 &2596564066458302606
+--- !u!120 &4491250482674401432
 LineRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114441749001659063}
+  m_GameObject: {fileID: 2525789820013281896}
   m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
