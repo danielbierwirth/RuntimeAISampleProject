@@ -8,6 +8,8 @@ This project demonstrates the use of [WhisperTiny](https://arxiv.org/abs/2212.04
 Whisper is a model that was trained on labelled data for automatic speech recognition (ASR) and speech translation. 
 Whisper was proposed in the paper [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) by Alec Radford et al from OpenAI.
 
+![Demo Scene](Documentation/images/the-demo-scene.png "The demo scene")
+
 
 ## Key Features
 
@@ -49,7 +51,8 @@ You can download the WhisperTiny models from the `Unity` repository on Hugging F
 1. Open the `/Assets/Scenes/Runtime AI Sample Scene.unity` scene in the Unity Editor.
 2. Run the scene to see test the Speech-To-Text conversion
 
-![Demo Scene](Documentation/images/the-demo-scene.png "The demo scene")
+
+[![Try the demo](https://img.youtube.com/vi/31LuZegvZHw/0.jpg)](https://www.youtube.com/watch?v=31LuZegvZHw)
 
 ## How to Use
 
