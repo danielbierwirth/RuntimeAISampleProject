@@ -51,6 +51,7 @@ You can download the WhisperTiny models from the `Unity` repository on Hugging F
 1. Open the `/Assets/Scenes/Runtime AI Sample Scene.unity` scene in the Unity Editor.
 2. Run the scene to see test the Speech-To-Text conversion
 
+Try yourself:
 
 [![Try the demo](https://img.youtube.com/vi/31LuZegvZHw/0.jpg)](https://www.youtube.com/watch?v=31LuZegvZHw)
 
