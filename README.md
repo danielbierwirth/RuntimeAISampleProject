@@ -3,7 +3,7 @@
 [![Unity Inference Engine](https://img.shields.io/badge/Unity_Inference_Engine-2.3.0-blue.svg?style=for-the-badge)](https://docs.unity3d.com/Packages/com.unity.ai.inference@2.2/manual/index.html)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow.svg?style=for-the-badge)](https://huggingface.co/unity/inference-engine-whisper-tiny/tree/main/models)
 
-This project demonstrates the use of [WhisperTiny](https://arxiv.org/abs/2212.04356) models within the Unity AI Inference Engine for Speech to Text conversion.
+This project demonstrates the use of [WhisperTiny](https://arxiv.org/abs/2212.04356) models within the Unity Inference Engine for Speech to Text conversion.
 
 Whisper is a model that was trained on labelled data for automatic speech recognition (ASR) and speech translation. 
 Whisper was proposed in the paper [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) by Alec Radford et al from OpenAI.
